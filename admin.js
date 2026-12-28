@@ -7,8 +7,8 @@ function form(label,fields,fn){return el("form",{onsubmit:e=>{e.preventDefault()
 function row(col,x,keys){
  const inputs=keys.map(k=>el("input",{value:x[k]??"",ariaLabel:k}));
  const btn=(t,fn)=>el("button",{type:"button",textContent:t,onclick:()=>run(fn)});
- return el("div",{className:"note"},x.url&&col==="photos"&&el("img",{src:x.url,width:120}),
-  x.name&&el("p",{textContent:`${x.name}, ${x.stream}: ${x.text}`}),...inputs,
+ return el("div",{className:"note"},x.url&&!!x.url&&col!=="videos"&&el("img",{src:x.url,width:120}),
+  x.text&&x.name&&el("p",{textContent:`${x.name}, ${x.stream}: ${x.text}`}),...inputs,
   keys.length>0&&btn("Save",()=>updateDoc(doc(db,col,x.id),Object.fromEntries(keys.map((k,n)=>[k,k==="order"?Number(inputs[n].value):inputs[n].value])))),
   "approved" in x&&btn(x.approved?"Hide":"Approve",()=>updateDoc(doc(db,col,x.id),{approved:!x.approved})),
   btn(x.approved===false?"Reject and delete":"Delete",async()=>{if(!confirmed(x.id))throw Error("Tap delete again to confirm.");await deleteDoc(doc(db,col,x.id));await removeFile(x.path)}));
@@ -17,7 +17,7 @@ let last;const confirmed=id=>{const ok=last===id;last=id;return ok};
 const panel=(title,f,items)=>el("details",{},el("summary",{textContent:title}),f,el("div",{className:"grid"},...items));
 async function render(){
  const openSet=new Set([...document.querySelectorAll("details[open] summary")].map(s=>s.textContent));
- const [s,p,v,t,m]=await Promise.all([settings(),list("photos"),list("videos"),list("timeline"),list("messages")]);
+ const [s,p,v,t,m,k]=await Promise.all([settings(),list("photos"),list("videos"),list("timeline"),list("messages"),list("students")]);
  const split=x=>x.split(",").map(c=>c.trim()).filter(Boolean);
  $("#panels").replaceChildren(
   panel("Photos",form("Upload photos",[field("files","",{type:"file",accept:"image/*",multiple:true,required:true}),select("cat",s.cats),field("caption","Caption")],async f=>{
@@ -25,10 +25,11 @@ async function render(){
   panel("Videos",form("Add video",[field("title","Title",{required:true}),select("cat",s.vcats),field("link","YouTube link",{required:true})],async f=>{
    const yt=ytId(f.link.value);if(!yt)throw Error("Add a valid YouTube link.");
    await add("videos",{title:f.title.value,cat:f.cat.value,yt})}),v.map(x=>row("videos",x,["title","cat"]))),
-  panel("Timeline",form("Add event",[field("title","Title, e.g. First day",{required:true}),field("text","The memory",{required:true}),field("order","Order (1, 2, 3)",{type:"number",required:true})],f=>add("timeline",{title:f.title.value,text:f.text.value,order:Number(f.order.value)})),t.map(x=>row("timeline",x,["title","text","order"]))),
-  panel("Messages",el("p",{textContent:m.filter(x=>!x.approved).length+" waiting for approval"}),m.map(x=>row("messages",x,[]))),
-  panel("Website content",form("Save content",[field("intro","Introduction",{value:s.intro}),field("cats","Photo categories",{value:s.cats.join(", ")}),field("vcats","Video categories",{value:s.vcats.join(", ")}),el("label",{textContent:"New hero photo"},field("hero","",{type:"file",accept:"image/*"}))],async f=>{
-   const heroUrl=f.hero.files[0]?(await upload("photos",f.hero.files[0])).url:s.heroUrl;
+  panel("Timeline",form("Add event",[field("title","Title, e.g. First day",{required:true}),field("text","The memory",{required:true}),field("order","Order (1, 2, 3)",{type:"number",required:true}),field("photo","",{type:"file",accept:"image/*"})],async f=>add("timeline",{...(f.photo.files[0]?await upload("photos",f.photo.files[0]):{}),title:f.title.value,text:f.text.value,order:Number(f.order.value)})),t.map(x=>row("timeline",x,["title","text","order"]))),
+  panel("Messages",form("Add message",[field("name","Name",{required:true}),select("stream",["Science","Arts"]),field("text","Message",{required:true,maxLength:800})],f=>add("messages",{name:f.elements.name.value,stream:f.stream.value,text:f.text.value,approved:true})),m.map(x=>row("messages",x,[]))),
+  panel("Yearbook",form("Add student",[field("name","Name",{required:true}),select("stream",["Science","Arts"]),field("photo","",{type:"file",accept:"image/*",required:true})],async f=>add("students",{...await upload("photos",f.photo.files[0]),name:f.elements.name.value,stream:f.stream.value})),k.map(x=>row("students",x,["name","stream"]))),
+  panel("Website content",form("Save content",[field("intro","Introduction",{value:s.intro}),field("cats","Photo categories",{value:s.cats.join(", ")}),field("vcats","Video categories",{value:s.vcats.join(", ")}),el("label",{},el("input",{name:"nophoto",type:"checkbox",style:"width:auto"})," Remove background photo"),el("label",{textContent:"Upload background photo"},field("hero","",{type:"file",accept:"image/*"}))],async f=>{
+   const heroUrl=f.hero.files[0]?(await upload("photos",f.hero.files[0])).url:f.nophoto.checked?"":s.heroUrl;
    await setDoc(doc(db,"settings","site"),{intro:f.intro.value,cats:split(f.cats.value),vcats:split(f.vcats.value),heroUrl})}),[]));
  document.querySelectorAll("details").forEach(d=>d.open=openSet.has(d.firstChild.textContent));
 }

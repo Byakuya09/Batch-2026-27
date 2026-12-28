@@ -15,7 +15,7 @@ const app=initializeApp({
 });
 export const db=getFirestore(app), auth=getAuth(app);
 
-export const DEFAULTS={intro:"We walked in as strangers from two streams. We leave as one batch, carrying the same bells, benches and laughter.",heroUrl:"",
+export const DEFAULTS={intro:"All the laughter, last-minute revision and lessons learned. Step back with us into the days that made us.",heroUrl:"",
  cats:["Science Stream","Arts Stream","Combined Batch","Teachers","School Events","School Trips","Farewell"],
  vcats:["School","Farewell"]};
 export const settings=async()=>({...DEFAULTS,...(await getDoc(doc(db,"settings","site"))).data()});

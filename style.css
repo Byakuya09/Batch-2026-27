@@ -26,3 +26,90 @@ iframe,video{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background
 dialog{border:0;background:#000;color:#fff;padding:12px;max-width:95vw;margin:auto;text-align:center}dialog img{max-width:90vw;max-height:80vh}dialog::backdrop{background:#000d}
 .fade{opacity:0;transform:translateY(14px);transition:.6s}.fade.show{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* cinematic night theme */
+:root{--bg:#15131c;--ink:#f3eadb;--red:#f0a23a;--gold:#f0a23a;--soft:#262230}
+body{background:radial-gradient(ellipse 90% 600px at 50% 0,#5a2c0c,transparent) var(--bg) no-repeat}
+h1,h2,h3,.tag,.years,.note{font-family:'Cormorant Garamond',Georgia,serif}
+nav{background:#15131cee}
+.hero{display:flex;flex-direction:column;text-align:center;max-width:900px;min-height:90vh}
+.years{font-size:clamp(3.5rem,16vw,9rem);display:flex;align-items:center;justify-content:center;gap:.2em;font-style:italic;color:#aaa0a8}
+.years b{color:var(--ink)}.years i{width:.7em;height:2px;background:var(--gold)}
+#heroImg{border-radius:4px;max-width:720px;border:10px solid #f3eadb;rotate:-2deg}
+#heroImg:not([src]){display:none}
+button,.btn{background:var(--gold);color:#15131c}button:hover,.btn:hover{background:#ffc069}
+input,select,textarea{background:var(--soft);border-color:#484154}
+.chips .on{background:var(--gold);color:#15131c}
+.line{border:0;padding:0;display:grid;gap:48px}
+.line article{width:min(440px,92%);text-align:center}.line article:nth-child(even){justify-self:end}
+.line article img{width:100%;background:#f3eadb;padding:12px 12px 40px;rotate:-3deg;filter:sepia(.5);transition:.4s}
+.line article:nth-child(even) img{rotate:3deg}.line article img:hover{rotate:0deg;filter:none}
+#msgs .note{background:#f6e7bd;color:#33270f;border-radius:2px;rotate:-1.5deg;font-size:1.25rem}
+#msgs .note:nth-child(even){rotate:1.5deg;background:#f3eadb}
+
+/* midnight blue + aqua */
+:root{--bg:#0b1630;--ink:#f4f8ff;--red:#5ee7df;--gold:#5ee7df;--soft:#172647}
+body{background:linear-gradient(#1b3a6b,var(--bg) 700px) no-repeat var(--bg)}
+nav{background:#0b1630ee}
+input,select,textarea{border-color:#35507f}
+button,.btn{color:#0b1630}button:hover,.btn:hover{background:#a5f3ee}
+.chips button{color:var(--ink)}.chips .on{color:#0b1630}
+.school{font:700 clamp(1.4rem,5vw,2.2rem)/1.2 'Cormorant Garamond',serif;background:#fff;color:#0b1630;padding:10px 20px;border-radius:8px;box-shadow:0 0 36px #5ee7df88;animation:pop .7s both}
+h1{font-size:clamp(2.6rem,9vw,5.5rem)}.name{color:var(--gold);font:italic 1.8rem 'Cormorant Garamond',serif}
+#msgs .note{background:#e8f4ff;color:#0b1630}#msgs .note:nth-child(even){background:#d9fbf8}
+/* click animations */
+button,.btn,nav a{transition:transform .15s,background .2s,color .2s}
+button:active,.btn:active,nav a:active{transform:scale(.92)}
+.chips .on{animation:pop .35s}
+.masonry figure,#vids>*{animation:rise .5s both}
+.masonry figure:nth-child(3n+2),#vids>:nth-child(even){animation-delay:.08s}.masonry figure:nth-child(3n){animation-delay:.16s}
+figure img:active{transform:scale(.95)}
+dialog[open]{animation:pop .3s}dialog img{animation:rise .35s}
+section:target h2{animation:pop .6s}
+@keyframes pop{from{transform:scale(.85);opacity:.3}}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* charcoal and gold, school name as the masthead */
+:root{--bg:#17161d;--ink:#f5efe3;--red:#dfb15b;--gold:#dfb15b;--soft:#25232e}
+body{background:var(--bg)}nav{background:#17161df2}
+.school{background:none;box-shadow:none;padding:0;color:var(--gold);font-size:clamp(2rem,8vw,4rem);border-bottom:1px solid var(--gold);padding-bottom:12px}
+h1{font-size:clamp(2rem,6vw,3.5rem);font-weight:500;font-style:italic}
+button,.btn,.chips .on{color:#17161d}button:hover,.btn:hover{background:#f0cc85}
+input,select,textarea{border-color:#46424f}
+#students img{aspect-ratio:3/4;object-fit:cover;cursor:default}#students figure{text-align:center}
+#msgs .note{background:#f4e6c2;color:#2d2414}#msgs .note:nth-child(even){background:#f5efe3}
+
+/* batch hero */
+body{background:radial-gradient(ellipse at 50% 250px,#2b3356,transparent 600px) no-repeat var(--bg)}
+.school{border:0;font-size:clamp(1.8rem,7vw,3.2rem)}
+.kicker{font:italic 1.4rem 'Cormorant Garamond',serif;color:var(--gold);margin-top:24px}
+h1{font-style:normal;font-size:clamp(3rem,12vw,7rem)}h1 i{white-space:nowrap;color:#cdd6f4}
+.hero hr{width:70px;border:0;border-top:1px solid #888;margin:16px}
+.start{display:inline-block;color:inherit;text-decoration:none;letter-spacing:.15em;border-bottom:1px solid;padding-bottom:8px}
+
+/* photo behind the home text */
+.hero{position:relative;isolation:isolate;max-width:none;justify-content:center;gap:12px}
+#heroImg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none;aspect-ratio:auto;border:0;border-radius:0;rotate:none;object-fit:cover;opacity:.4;mask-image:linear-gradient(#000 70%,transparent)}
+.hero>div{text-shadow:0 2px 12px #000}
+
+footer{text-align:center;padding:28px 5vw;font-size:.8rem;letter-spacing:.04em;opacity:.65}
+
+.brand{padding:12px 5vw 0;font-size:.8rem;letter-spacing:.04em;text-align:left;opacity:.8}
+
+.hero .brand{position:absolute;top:18px;left:5vw;right:5vw;padding:0}.hero hr{margin:16px auto}
+
+.hero .brand{color:var(--gold);font:700 clamp(1.5rem,6vw,2.4rem)/1.2 "Cormorant Garamond",serif;letter-spacing:.01em;opacity:1;text-align:left;border-left:4px solid var(--gold);padding-left:12px}
+
+.hero .brand{color:#fff;border-color:#fff}
+.weave{background:linear-gradient(#fff 0 4px,transparent 4px 7px,#fff 7px 9px,transparent 9px),repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 12px) bottom/100% 7px no-repeat}
+
+.hero .brand{color:#ffd23f;border-color:#ffd23f}
+
+.hero .brand{color:#ff5a5f;border-color:#ff5a5f}
+
+/* plain background, changeable from admin */
+body{background:var(--bg)}nav{background:var(--bg)}:root{--bg:#000}h1 i{color:var(--ink)}
+
+/* uploaded photo behind the whole site */
+.hero{isolation:auto}#heroImg{position:fixed;height:100vh;height:100lvh;opacity:.35;mask-image:none}
