@@ -113,3 +113,6 @@ body{background:var(--bg)}nav{background:var(--bg)}:root{--bg:#000}h1 i{color:va
 
 /* uploaded photo behind the whole site */
 .hero{isolation:auto}#heroImg{position:fixed;height:100vh;height:100lvh;opacity:.35;mask-image:none}
+
+[hidden]{display:none!important}
+#dash a{color:var(--gold)}
