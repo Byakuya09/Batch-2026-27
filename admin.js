@@ -22,8 +22,8 @@ async function render(){
  $("#panels").replaceChildren(
   panel("Photos",form("Upload photos",[field("files","",{type:"file",accept:"image/*",multiple:true,required:true}),select("cat",s.cats),field("caption","Caption")],async f=>{
    for(const file of f.files.files) await add("photos",{...await upload("photos",file),cat:f.cat.value,caption:f.caption.value,approved:true})}),p.map(x=>row("photos",x,["caption","cat"]))),
-  panel("Videos",form("Add video",[field("title","Title",{required:true}),select("cat",s.vcats),field("link","YouTube link"),field("file","",{type:"file",accept:"video/*"})],async f=>{
-   const file=f.file.files[0],yt=ytId(f.link.value);if(!yt&&!file)throw Error("Add a valid YouTube link or a video file.");
+  panel("Videos",form("Add video",[field("title","Title",{required:true}),select("cat",s.vcats),field("link","YouTube link (optional)"),field("file","",{type:"file",accept:"video/mp4,video/*"})],async f=>{
+   const file=f.file.files[0],yt=ytId(f.link.value);if(!yt&&!file)throw Error("Add a YouTube link or choose an MP4 video.");
    await add("videos",{title:f.title.value,cat:f.cat.value,...(yt?{yt}:await upload("videos",file))})}),v.map(x=>row("videos",x,["title","cat"]))),
   panel("Timeline",form("Add event",[field("title","Title, e.g. First day",{required:true}),field("text","The memory",{required:true}),field("order","Order (1, 2, 3)",{type:"number",required:true}),field("photo","",{type:"file",accept:"image/*"})],async f=>add("timeline",{...(f.photo.files[0]?await upload("photos",f.photo.files[0]):{}),title:f.title.value,text:f.text.value,order:Number(f.order.value)})),t.map(x=>row("timeline",x,["title","text","order"]))),
   panel("Messages",form("Add message",[field("name","Name",{required:true}),select("stream",["Science","Arts"]),field("text","Message",{required:true,maxLength:800})],f=>add("messages",{name:f.name.value,stream:f.stream.value,text:f.text.value,approved:true})),m.map(x=>row("messages",x,[]))),
