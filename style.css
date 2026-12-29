@@ -612,7 +612,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 /* 04 / Video Memories */
-.video-grid { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+.video-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); align-items: start; }
 .video-card {
   background: #fff;
   border: 2.5px solid var(--ink);
@@ -624,11 +624,21 @@ input:focus, select:focus, textarea:focus {
 .video-card:hover { transform: translate(-2px, -3px); }
 iframe, video {
   width: 100%;
-  aspect-ratio: 16 / 9;
   border: 2px solid var(--ink);
   border-radius: 10px;
   background: #181614;
   display: block;
+}
+iframe { aspect-ratio: 16 / 9; }
+video {
+  height: auto;
+  max-height: 78vh;
+  object-fit: contain;
+}
+.video-card.is-portrait iframe {
+  aspect-ratio: 9 / 16;
+  max-height: 76vh;
+  margin: 0 auto;
 }
 .video-meta {
   display: flex;

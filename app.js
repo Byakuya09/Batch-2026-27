@@ -12,7 +12,7 @@ function chips(id,cats,draw){
  const pick=c=>{[...$(id).children].forEach(b=>b.classList.toggle("on",b.textContent===c));draw(c)};
  $(id).replaceChildren(...all.map(c=>el("button",{type:"button",textContent:c,onclick:()=>pick(c)})));pick("All");
 }
-const videoPoster=u=>u&&u.includes("res.cloudinary.com")&&u.includes("/video/upload/")?u.replace("/video/upload/","/video/upload/so_1/").replace(/\.\w+(\?.*)?$/,".jpg"):undefined;
+const videoPoster=u=>u&&u.includes("res.cloudinary.com")&&u.includes("/video/upload/")?u.replace("/video/upload/","/video/upload/so_1,f_jpg/").replace(/\.\w+(\?.*)?$/,".jpg"):undefined;
 
 let shown=[],i=0;
 const box=$("#box"),open=n=>{
@@ -42,10 +42,11 @@ settings().catch(e=>(console.error(e),import("./firebase.js").then(m=>m.DEFAULTS
  })).catch(fail("#photos"));
  list("videos").then(v=>chips("#vcats",s.vcats,c=>fill("#vids",v.filter(x=>c==="All"||x.cat===c).map(x=>{
   const poster=!x.yt?videoPoster(x.url):undefined;
-  return el("div",{className:"video-card"},
-   x.yt?el("iframe",{src:"https://www.youtube-nocookie.com/embed/"+x.yt,title:x.title,loading:"lazy",allowFullscreen:true}):el("video",{src:x.url,controls:true,preload:"metadata",...(poster?{poster}:{})}),
+  const card=el("div",{className:`video-card${x.portrait?" is-portrait":""}`},
+   x.yt?el("iframe",{src:"https://www.youtube-nocookie.com/embed/"+x.yt,title:x.title,loading:"lazy",allowFullscreen:true}):el("video",{src:x.url,controls:true,playsInline:true,preload:"metadata",...(poster?{poster}:{}),onloadedmetadata:e=>{if(e.target.videoHeight>e.target.videoWidth)card.classList.add("is-portrait")}}),
    el("div",{className:"video-meta"},el("p",{textContent:x.title}),el("span",{className:"vid-tag",textContent:x.cat||"Clip"}))
   );
+  return card;
  }),"No videos yet."))).catch(fail("#vids"));
 });
 
