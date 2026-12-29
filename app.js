@@ -24,7 +24,17 @@ if(s.heroUrl)$("#heroImg").src=s.heroUrl;
  list("videos").then(v=>chips("#vcats",s.vcats,c=>fill("#vids",v.filter(x=>c==="All"||x.cat===c).map(x=>el("div",{},
   x.yt?el("iframe",{src:"https://www.youtube-nocookie.com/embed/"+x.yt,title:x.title,loading:"lazy",allowFullscreen:true}):el("video",{src:x.url,controls:true,preload:"metadata"}),el("p",{textContent:x.title}))),"No videos yet."))).catch(fail("#vids"));
 });
-list("timeline").then(t=>fill("#line",t.sort((a,b)=>a.order-b.order).map(x=>el("article",{className:"fade"},x.url&&el("img",{src:x.url,alt:x.title,loading:"lazy"}),el("h3",{textContent:x.title}),el("p",{textContent:x.text}))),"Our story is being written.")).then(()=>document.querySelectorAll("article").forEach(n=>io.observe(n))).catch(fail("#line"));
+list("timeline").then(t=>fill("#line",t.sort((a,b)=>a.order-b.order).map((x,idx)=>el("article",{className:`j-item fade${idx%2?" flip":""}`},
+ el("span",{className:"j-year",textContent:x.year||""}),
+ el("div",{className:"j-copy"},
+  el("h3",{textContent:x.title}),
+  el("p",{textContent:x.text})
+ ),
+ x.url&&el("figure",{className:"polaroid"},
+  el("img",{src:x.url,alt:x.title,loading:"lazy"}),
+  x.note&&el("figcaption",{textContent:x.note})
+ )
+)),"Our story is being written.")).then(()=>document.querySelectorAll("article").forEach(n=>io.observe(n))).catch(fail("#line"));
 list("messages",true).then(m=>fill("#msgs",m.map(x=>el("blockquote",{className:"note"},el("p",{textContent:x.text}),el("p",{},el("b",{textContent:`${x.name}, ${x.stream}`})))),"No messages yet.")).catch(fail("#msgs"));
 
 // replay the photo animation on Previous / Next
