@@ -1,14 +1,149 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Batch 2026–27 | Sankardev Vidya Niketan Charaibahi</title>
-<nav><a href="#home">Home</a><a href="#journey">The Journey</a><a href="#yearbook">Yearbook</a><a href="#gallery">Media Vault</a><a href="#videos">Videos</a><a href="#messages">The Wall</a></nav>
-<div class="weave"></div>
-<section id="home" class="hero"><div class="brand">Sankardev Vidya Niketan Charaibahi</div><div><p class="kicker">A journey we’ll always carry</p><h1>Batch <i>2026–27</i></h1><hr><p>Class XII, Science and Arts</p><p id="intro"></p><p><br><a class="start" href="#journey">Tap to start the journey</a></p></div><img id="heroImg" alt="Our batch photograph"></section>
-<section id="journey"><h2>The Journey</h2><div class="line" id="line">Loading…</div></section>
-<section id="yearbook"><h2>The Yearbook</h2><div class="chips" id="streams"></div><div class="grid" id="students">Loading…</div></section>
-<section id="gallery"><h2>Media Vault</h2><div class="chips" id="cats"></div><div class="masonry" id="photos">Loading…</div>
-</section>
-<section id="videos"><h2>Video memories</h2><div class="chips" id="vcats"></div><div class="grid" id="vids">Loading…</div></section>
-<section id="messages"><h2>Message Wall</h2><div class="grid" id="msgs">Loading…</div>
-<form id="mf"><h3>Leave a message</h3><input name="name" placeholder="Your name" maxlength="60" required><select name="stream"><option>Science</option><option>Arts</option></select><textarea name="text" rows="4" placeholder="Your favourite memory or farewell message" maxlength="800" required></textarea><button>Send for approval</button><p role="status"></p></form></section>
-<div class="weave"></div>
-<dialog id="box"><img alt=""><p></p><button id="prev">Previous</button> <button id="close">Close</button> <button id="next">Next</button></dialog>
-<script type="module" src="app.js"></script>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Batch 2026–27 digital yearbook and memory archive for Sankardev Vidya Niketan Charaibahi — Class XII, Science and Arts.">
+  <meta name="theme-color" content="#0f0f0e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>Batch 2026–27 | Sankardev Vidya Niketan Charaibahi</title>
+</head>
+<body>
+  <header class="topbar">
+    <nav aria-label="Primary navigation">
+      <a href="#home">Home</a>
+      <a href="#journey">Journey</a>
+      <a href="#yearbook">Yearbook</a>
+      <a href="#gallery">Vault</a>
+      <a href="#videos">Videos</a>
+      <a href="#messages">The Wall</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <img id="heroImg" alt="Our batch photograph">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="brand">Sankardev Vidya Niketan · Charaibahi</p>
+        <p class="kicker">a journey we’ll always carry — class xii</p>
+        <h1>BATCH <i>2026–27</i></h1>
+        <p class="stream-tag">Science &amp; Arts · Memory Archive</p>
+        <p id="intro" class="hero-intro"></p>
+        <div class="hero-actions">
+          <a class="start" href="#journey">Start the journey <span aria-hidden="true">→</span></a>
+          <a class="ghost-link" href="#messages">Sign the wall</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>CLASS XII · BATCH 2026–27</span><span class="dot">✦</span>
+        <span>SCIENCE &amp; ARTS</span><span class="dot">✦</span>
+        <span>SVN CHARAIBAHI</span><span class="dot">✦</span>
+        <span>NO CAP, BEST DAYS</span><span class="dot">✦</span>
+        <span>EST. 2026</span><span class="dot">✦</span>
+        <span>CLASS XII · BATCH 2026–27</span><span class="dot">✦</span>
+        <span>SCIENCE &amp; ARTS</span><span class="dot">✦</span>
+        <span>SVN CHARAIBAHI</span><span class="dot">✦</span>
+        <span>NO CAP, BEST DAYS</span><span class="dot">✦</span>
+        <span>EST. 2026</span><span class="dot">✦</span>
+      </div>
+    </div>
+
+    <section id="journey" class="section">
+      <div class="sec-head">
+        <p class="eyebrow">01 / Timeline</p>
+        <h2>The <i>Journey</i></h2>
+        <p class="sec-sub">Moments, stories &amp; Polaroids from the days that shaped us.</p>
+      </div>
+      <div class="line" id="line">Loading…</div>
+    </section>
+
+    <div class="weave" aria-hidden="true"></div>
+
+    <section id="yearbook" class="section">
+      <div class="sec-head">
+        <p class="eyebrow">02 / Classmates</p>
+        <h2>The <i>Yearbook</i></h2>
+        <p class="sec-sub">The faces behind every bell, bench, and last-minute notebook.</p>
+      </div>
+      <div class="chips" id="streams"></div>
+      <div class="grid yearbook-grid" id="students">Loading…</div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="sec-head">
+        <p class="eyebrow">03 / Camera Roll</p>
+        <h2>Media <i>Vault</i></h2>
+        <p class="sec-sub">Tap any photo to open it full screen.</p>
+      </div>
+      <div class="chips" id="cats"></div>
+      <div class="masonry" id="photos">Loading…</div>
+    </section>
+
+    <section id="videos" class="section">
+      <div class="sec-head">
+        <p class="eyebrow">04 / Reels &amp; Clips</p>
+        <h2>Video <i>Memories</i></h2>
+      </div>
+      <div class="chips" id="vcats"></div>
+      <div class="grid video-grid" id="vids">Loading…</div>
+    </section>
+
+    <section id="messages" class="section">
+      <div class="sec-head">
+        <p class="eyebrow">05 / Sign The Wall</p>
+        <h2>The <i>Wall</i></h2>
+        <p class="sec-sub">Drop a farewell note, inside joke, or favourite memory.</p>
+      </div>
+      <div class="grid wall-grid" id="msgs">Loading…</div>
+
+      <form id="mf" class="composer">
+        <div class="composer-head">
+          <span class="eyebrow">Postcard</span>
+          <h3>Leave a <i>message</i></h3>
+        </div>
+        <div class="composer-row">
+          <input name="name" placeholder="Your name" maxlength="60" required>
+          <select name="stream" aria-label="Stream">
+            <option>Science</option>
+            <option>Arts</option>
+          </select>
+        </div>
+        <textarea name="text" rows="4" placeholder="Your favourite memory or farewell message…" maxlength="800" required></textarea>
+        <div class="composer-foot">
+          <button type="submit">Send for approval →</button>
+          <p role="status"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="weave" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <span>Batch 2026–27 · Sankardev Vidya Niketan Charaibahi</span>
+      <a href="admin.html">Admin</a>
+    </div>
+  </footer>
+
+  <dialog id="box">
+    <div class="box-inner">
+      <img alt="">
+      <p></p>
+      <div class="box-controls">
+        <button id="prev" type="button">← Prev</button>
+        <button id="close" type="button" class="btn-muted">Close</button>
+        <button id="next" type="button">Next →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
