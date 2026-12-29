@@ -2,7 +2,7 @@ import {settings,list,add,upload,removeFile,ytId,el} from "./firebase.js";
 const $=s=>document.querySelector(s);
 const io=new IntersectionObserver(es=>es.forEach(e=>{
  if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}
-}),{threshold:0.01,rootMargin:"0px 0px 40px 0px"});
+}),{threshold:0.01,rootMargin:"0px 0px 60px 0px"});
 const reveal=n=>{n.classList.add("fade");io.observe(n)};
 document.querySelectorAll(".sec-head,form").forEach(reveal);
 const fail=id=>e=>{console.error(e);$(id).textContent="Couldn't load this section. Check your connection and refresh."};
@@ -12,6 +12,8 @@ function chips(id,cats,draw){
  const pick=c=>{[...$(id).children].forEach(b=>b.classList.toggle("on",b.textContent===c));draw(c)};
  $(id).replaceChildren(...all.map(c=>el("button",{type:"button",textContent:c,onclick:()=>pick(c)})));pick("All");
 }
+const videoPoster=u=>u&&u.includes("res.cloudinary.com")&&u.includes("/video/upload/")?u.replace("/video/upload/","/video/upload/so_1/").replace(/\.\w+(\?.*)?$/,".jpg"):undefined;
+
 let shown=[],i=0;
 const box=$("#box"),open=n=>{
  if(!shown.length)return;
@@ -38,10 +40,13 @@ settings().catch(e=>(console.error(e),import("./firebase.js").then(m=>m.DEFAULTS
    x.caption&&el("figcaption",{textContent:x.caption})
   )),"No photos here yet.");
  })).catch(fail("#photos"));
- list("videos").then(v=>chips("#vcats",s.vcats,c=>fill("#vids",v.filter(x=>c==="All"||x.cat===c).map(x=>el("div",{className:"video-card"},
-  x.yt?el("iframe",{src:"https://www.youtube-nocookie.com/embed/"+x.yt,title:x.title,loading:"lazy",allowFullscreen:true}):el("video",{src:x.url,controls:true,preload:"metadata"}),
-  el("p",{textContent:x.title})
- )),"No videos yet."))).catch(fail("#vids"));
+ list("videos").then(v=>chips("#vcats",s.vcats,c=>fill("#vids",v.filter(x=>c==="All"||x.cat===c).map(x=>{
+  const poster=!x.yt?videoPoster(x.url):undefined;
+  return el("div",{className:"video-card"},
+   x.yt?el("iframe",{src:"https://www.youtube-nocookie.com/embed/"+x.yt,title:x.title,loading:"lazy",allowFullscreen:true}):el("video",{src:x.url,controls:true,preload:"metadata",...(poster?{poster}:{})}),
+   el("div",{className:"video-meta"},el("p",{textContent:x.title}),el("span",{className:"vid-tag",textContent:x.cat||"Clip"}))
+  );
+ }),"No videos yet."))).catch(fail("#vids"));
 });
 
 list("timeline").then(t=>fill("#line",t.sort((a,b)=>a.order-b.order).map((x,idx)=>el("article",{className:`j-item${idx%2?" flip":""}`},
@@ -65,7 +70,7 @@ list("messages",true).then(m=>fill("#msgs",m.map(x=>el("blockquote",{className:"
 // replay the photo animation on Previous / Next
 new MutationObserver(()=>{const m=$("#box img");m.style.animation="none";m.offsetWidth;m.style.animation=""}).observe($("#box img"),{attributeFilter:["src"]});
 
-list("students").then(t=>chips("#streams",["Science","Arts"],c=>fill("#students",t.filter(x=>c==="All"||x.stream===c).map(x=>el("figure",{className:"id-card"},
+list("students").then(t=>chips("#streams",["Science","Arts"],c=>fill("#students",t.filter(x=>c==="All"||x.stream===c).map(x=>el("figure",{className:`id-card ${x.stream==="Arts"?"is-arts":"is-sci"}`},
  el("div",{className:"id-frame"},el("img",{src:x.url,alt:x.name,loading:"lazy"})),
  el("figcaption",{},el("strong",{textContent:x.name}),el("span",{textContent:x.stream}))
 )),"Classmates will appear here."))).catch(fail("#students"));
@@ -76,7 +81,7 @@ document.querySelector("#mf").onsubmit=async e=>{
  b.disabled=true;s.textContent="Sending…";
  try{
   await add("messages",{name:f.elements.name.value,stream:f.stream.value,text:f.text.value,approved:false});
-  f.reset();s.textContent="Sent! It’ll pop up once admin approves it.";
+  f.reset();s.textContent="Sent! It’ll stick to the wall once admin approves it ♡";
  }catch(x){
   console.error(x);s.textContent="Not sent. Check your connection and try again.";
  }
