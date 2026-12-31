@@ -13,6 +13,14 @@ function chips(id,cats,draw){
  $(id).replaceChildren(...all.map(c=>el("button",{type:"button",textContent:c,onclick:()=>pick(c)})));pick("All");
 }
 const videoPoster=u=>u&&u.includes("res.cloudinary.com")&&u.includes("/video/upload/")?u.replace("/video/upload/","/video/upload/so_1,f_jpg/").replace(/\.\w+(\?.*)?$/,".jpg"):undefined;
+const igUser=raw=>{
+ if(!raw)return"";
+ let s=String(raw).trim();
+ const m=s.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+ if(m)s=m[1];
+ s=s.replace(/^@+/,"").split(/[/?#]/)[0];
+ return/^[A-Za-z0-9._]{1,30}$/.test(s)?s:"";
+};
 
 let shown=[],i=0;
 const box=$("#box"),open=n=>{
@@ -71,10 +79,14 @@ list("messages",true).then(m=>fill("#msgs",m.map(x=>el("blockquote",{className:"
 // replay the photo animation on Previous / Next
 new MutationObserver(()=>{const m=$("#box img");m.style.animation="none";m.offsetWidth;m.style.animation=""}).observe($("#box img"),{attributeFilter:["src"]});
 
-list("students").then(t=>chips("#streams",["Science","Arts"],c=>fill("#students",t.filter(x=>c==="All"||x.stream===c).map(x=>el("figure",{className:`id-card ${x.stream==="Arts"?"is-arts":"is-sci"}`},
- el("div",{className:"id-frame"},el("img",{src:x.url,alt:x.name,loading:"lazy"})),
- el("figcaption",{},el("strong",{textContent:x.name}),el("span",{textContent:x.stream}))
-)),"Classmates will appear here."))).catch(fail("#students"));
+list("students").then(t=>chips("#streams",["Science","Arts"],c=>fill("#students",t.filter(x=>c==="All"||x.stream===c).map(x=>{
+ const ig=igUser(x.ig);
+ return el("figure",{className:`id-card ${x.stream==="Arts"?"is-arts":"is-sci"}`},
+  el("div",{className:"id-frame"},el("img",{src:x.url,alt:x.name,loading:"lazy"})),
+  el("figcaption",{},el("strong",{textContent:x.name}),el("span",{textContent:x.stream})),
+  ig&&el("a",{className:"id-ig",href:`https://www.instagram.com/${encodeURIComponent(ig)}/`,target:"_blank",rel:"noopener noreferrer",ariaLabel:`Open @${ig} on Instagram`,textContent:`@${ig}`})
+ );
+}),"Classmates will appear here."))).catch(fail("#students"));
 
 document.querySelector("#mf").onsubmit=async e=>{
  e.preventDefault();

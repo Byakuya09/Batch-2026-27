@@ -22,12 +22,20 @@ const filePicker=(name,label,o={})=>{
  );
 };
 function form(label,fields,fn){return el("form",{className:"admin-form",onsubmit:e=>{e.preventDefault();run(()=>fn(e.target.elements))}},...fields,el("button",{type:"submit",textContent:label}))}
-const LABELS={year:"Year",title:"Title",text:"Story / memory",note:"Short Polaroid note (optional)",order:"Order (unlimited)"};
+const igUser=raw=>{
+ if(!raw)return"";
+ let s=String(raw).trim();
+ const m=s.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+ if(m)s=m[1];
+ s=s.replace(/^@+/,"").split(/[/?#]/)[0];
+ return/^[A-Za-z0-9._]{1,30}$/.test(s)?s:"";
+};
+const LABELS={year:"Year",title:"Title",text:"Story / memory",note:"Short Polaroid note (optional)",order:"Order (unlimited)",name:"Name",stream:"Stream",ig:"Instagram username (optional)"};
 function row(col,x,keys){
  const inputs=keys.map(k=>k==="text"
   ?el("textarea",{value:x[k]??"",rows:4,ariaLabel:LABELS[k]||k,placeholder:LABELS[k]||k})
   :el("input",{value:x[k]??"",type:k==="order"?"number":"text",...(k==="order"?{step:"any"}:{}),ariaLabel:LABELS[k]||k,placeholder:LABELS[k]||k}));
- const controls=col==="timeline"
+ const controls=(col==="timeline"||col==="students")
   ?keys.map((k,n)=>el("label",{className:"small-label"},LABELS[k]||k,inputs[n]))
   :inputs;
  const replace=col==="timeline"?el("input",{type:"file",accept:"image/*",ariaLabel:"Replace photo"}):null;
@@ -39,7 +47,16 @@ function row(col,x,keys){
   replace&&el("label",{className:"small-label"},"Replace photo (optional)",replace),
   el("div",{className:"admin-card-actions"},
    keys.length>0&&btn("Save",async()=>{
-    const patch=Object.fromEntries(keys.map((k,n)=>[k,k==="order"?Number(inputs[n].value):inputs[n].value.trim()]));
+    const patch=Object.fromEntries(keys.map((k,n)=>{
+     const raw=inputs[n].value;
+     if(k==="order")return[k,Number(raw)];
+     if(k==="ig"){
+      const clean=igUser(raw);
+      if(raw.trim()&&!clean)throw Error("Enter a valid Instagram username or profile link.");
+      return[k,clean];
+     }
+     return[k,raw.trim()];
+    }));
     if(replace?.files[0])Object.assign(patch,await upload("photos",replace.files[0]));
     await updateDoc(doc(db,col,x.id),patch);
    }),
@@ -74,7 +91,11 @@ async function render(){
    const file=f.file.files[0],yt=ytId(f.link.value),portrait=/\/shorts\//i.test(f.link.value);if(!yt&&!file)throw Error("Add a YouTube link or choose an MP4 video.");
    await add("videos",{title:f.title.value,cat:f.cat.value,...(yt?{yt,...(portrait?{portrait:true}:{})}:await upload("videos",file))})}),v.map(x=>row("videos",x,["title","cat"]))),
   panel("Messages (The Wall)",`${m.length}`,form("Add message →",[field("name","Name",{required:true}),select("stream",["Science","Arts"]),textarea("text","Message",{required:true,rows:3,maxLength:800})],f=>add("messages",{name:f.name.value,stream:f.stream.value,text:f.text.value,approved:true})),m.map(x=>row("messages",x,[]))),
-  panel("Yearbook",`${k.length}`,form("Add student →",[field("name","Name",{required:true}),select("stream",["Science","Arts"]),filePicker("photo","Upload student photo",{accept:"image/*",required:true})],async f=>add("students",{...await upload("photos",f.photo.files[0]),name:f.name.value,stream:f.stream.value})),k.map(x=>row("students",x,["name","stream"]))),
+  panel("Yearbook",`${k.length}`,form("Add student →",[field("name","Name",{required:true}),select("stream",["Science","Arts"]),field("ig","Instagram username or link (optional)",{maxLength:120}),filePicker("photo","Upload student photo",{accept:"image/*",required:true})],async f=>{
+   const rawIg=f.ig.value.trim(),ig=igUser(rawIg);
+   if(rawIg&&!ig)throw Error("Enter a valid Instagram username or profile link.");
+   await add("students",{...await upload("photos",f.photo.files[0]),name:f.name.value.trim(),stream:f.stream.value,...(ig?{ig}:{})});
+  }),k.map(x=>row("students",x,["name","stream","ig"]))),
   panel("Website content","Settings",form("Save content →",[field("intro","Introduction",{value:s.intro}),field("cats","Photo categories (comma separated)",{value:s.cats.join(", ")}),field("vcats","Video categories (comma separated)",{value:s.vcats.join(", ")}),el("label",{className:"check-row"},el("input",{name:"nophoto",type:"checkbox"}),"Remove background photo"),filePicker("hero","Upload background photo",{accept:"image/*"})],async f=>{
    const heroUrl=f.hero.files[0]?(await upload("photos",f.hero.files[0])).url:f.nophoto.checked?"":s.heroUrl;
    await setDoc(doc(db,"settings","site"),{intro:f.intro.value,cats:split(f.cats.value),vcats:split(f.vcats.value),heroUrl})}),[])
