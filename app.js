@@ -49,7 +49,10 @@ settings().catch(e=>(console.error(e),import("./firebase.js").then(m=>m.DEFAULTS
   )),"No photos here yet.");
  })).catch(fail("#photos"));
  list("videos").then(v=>chips("#vcats",s.vcats,c=>fill("#vids",v.filter(x=>c==="All"||x.cat===c).map(x=>{
-  const safeEmbed=typeof x.embed==="string"&&/^https:\/\/(player\.vimeo\.com\/video\/\d|drive\.google\.com\/file\/d\/)/.test(x.embed)?x.embed:"";
+  let safeEmbed=typeof x.embed==="string"&&/^https:\/\/(player\.vimeo\.com\/video\/\d|drive\.google\.com\/file\/d\/)/.test(x.embed)?x.embed:"";
+  if(safeEmbed.startsWith("https://player.vimeo.com/video/")&&!/[?&]title=0\b/.test(safeEmbed)){
+   safeEmbed+=(safeEmbed.includes("?")?"&":"?")+"title=0&byline=0&portrait=0&dnt=1";
+  }
   const embedSrc=x.yt?"https://www.youtube-nocookie.com/embed/"+x.yt:safeEmbed;
   const poster=!embedSrc?videoPoster(x.url):undefined;
   const card=el("div",{className:`video-card${x.portrait?" is-portrait":""}`},
