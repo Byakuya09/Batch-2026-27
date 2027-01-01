@@ -49,9 +49,11 @@ settings().catch(e=>(console.error(e),import("./firebase.js").then(m=>m.DEFAULTS
   )),"No photos here yet.");
  })).catch(fail("#photos"));
  list("videos").then(v=>chips("#vcats",s.vcats,c=>fill("#vids",v.filter(x=>c==="All"||x.cat===c).map(x=>{
-  const poster=!x.yt?videoPoster(x.url):undefined;
+  const safeEmbed=typeof x.embed==="string"&&/^https:\/\/(player\.vimeo\.com\/video\/\d|drive\.google\.com\/file\/d\/)/.test(x.embed)?x.embed:"";
+  const embedSrc=x.yt?"https://www.youtube-nocookie.com/embed/"+x.yt:safeEmbed;
+  const poster=!embedSrc?videoPoster(x.url):undefined;
   const card=el("div",{className:`video-card${x.portrait?" is-portrait":""}`},
-   x.yt?el("iframe",{src:"https://www.youtube-nocookie.com/embed/"+x.yt,title:x.title,loading:"lazy",allowFullscreen:true}):el("video",{src:x.url,controls:true,playsInline:true,preload:"metadata",...(poster?{poster}:{}),onloadedmetadata:e=>{if(e.target.videoHeight>e.target.videoWidth)card.classList.add("is-portrait")}}),
+   embedSrc?el("iframe",{src:embedSrc,title:x.title,loading:"lazy",allow:"autoplay; fullscreen; picture-in-picture",allowFullscreen:true}):el("video",{src:x.url,controls:true,playsInline:true,preload:"metadata",...(poster?{poster}:{}),onloadedmetadata:e=>{if(e.target.videoHeight>e.target.videoWidth)card.classList.add("is-portrait")}}),
    el("div",{className:"video-meta"},el("p",{textContent:x.title}),el("span",{className:"vid-tag",textContent:x.cat||"Clip"}))
   );
   return card;

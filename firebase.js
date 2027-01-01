@@ -108,4 +108,19 @@ export async function upload(folder, file) {
 
 export const removeFile = async () => null;
 export const ytId = u => u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)?.[1];
+export function parseVideoLink(raw) {
+ const u = String(raw || "").trim();
+ if (!u) return null;
+ const yt = ytId(u);
+ if (yt) return { yt, ...(/\/shorts\//i.test(u) ? { portrait: true } : {}) };
+ const vm = u.match(/(?:player\.)?vimeo\.com\/(?:video\/|channels\/[^/]+\/|groups\/[^/]+\/videos\/)?(\d+)(?:\/([a-f0-9]+))?/i);
+ if (vm) {
+  const hash = vm[2] || u.match(/[?&]h=([a-f0-9]+)/i)?.[1];
+  return { embed: `https://player.vimeo.com/video/${vm[1]}${hash ? `?h=${hash}` : ""}` };
+ }
+ const gd = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([A-Za-z0-9_-]{15,})/i);
+ if (gd) return { embed: `https://drive.google.com/file/d/${gd[1]}/preview` };
+ if (/^https:\/\/[^\s]+\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(u)) return { url: u, path: "external" };
+ return null;
+}
 export function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(Boolean)); return n; }
