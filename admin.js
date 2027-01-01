@@ -228,14 +228,14 @@ async function init(){
   makeLazyPanel("Videos",reload=>form("Add video →",[
    field("title","Title",{required:true}),
    select("cat",s.vcats),
-   el("p",{className:"upload-name",textContent:"Keep Cloudinary for photos only — paste a YouTube (Unlisted), Shorts, Vimeo, Google Drive, or direct MP4 link below so 100+ people can watch free."}),
-   field("link","YouTube / Shorts / Vimeo / Drive / MP4 link"),
+   el("p",{className:"upload-name",textContent:"Zero-logo: paste an Internet Archive direct .mp4 link (archive.org/download/…/video.mp4). Backup: Google Drive link (set sharing to Anyone with the link — Viewer)."}),
+   field("link","Archive.org (.mp4 or details) / Google Drive link"),
    el("label",{className:"check-row"},el("input",{name:"portrait",type:"checkbox"}),"Portrait / vertical video (9:16)"),
    el("label",{className:"small-label"},"Optional tiny clip (< 20 MB, uses Cloudinary bandwidth)",field("file","",{type:"file",accept:"video/mp4,video/*"}))
   ],async els=>{
    const rawLink=els.link.value.trim(),file=els.file.files[0];
    const parsed=rawLink?parseVideoLink(rawLink):null;
-   if(rawLink&&!parsed)throw Error("Paste a valid YouTube, Shorts, Vimeo, Google Drive, or direct HTTPS MP4 link.");
+   if(rawLink&&!parsed)throw Error("Paste a valid Internet Archive (.mp4 or /details/), Google Drive, YouTube, Vimeo, or direct HTTPS MP4 link.");
    if(!parsed&&!file)throw Error("Paste a video link or choose a tiny MP4 clip.");
    const isPortrait=els.portrait.checked||Boolean(parsed?.portrait);
    const media=parsed?{...parsed,...(isPortrait?{portrait:true}:{})}:{...await upload("videos",file),...(isPortrait?{portrait:true}:{})};

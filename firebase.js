@@ -107,7 +107,7 @@ export async function upload(folder, file) {
 }
 
 export const removeFile = async () => null;
-export const ytId = u => u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)?.[1];
+export const ytId = u => String(u || "").match(/(?:youtu\.be\/|(?:youtube(?:-nocookie)?\.com)\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/i)?.[1];
 export function parseVideoLink(raw) {
  const u = String(raw || "").trim();
  if (!u) return null;
@@ -121,6 +121,8 @@ export function parseVideoLink(raw) {
  }
  const gd = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([A-Za-z0-9_-]{15,})/i);
  if (gd) return { embed: `https://drive.google.com/file/d/${gd[1]}/preview` };
+ const ia = u.match(/archive\.org\/(?:details|embed)\/([A-Za-z0-9._-]+)/i);
+ if (ia) return { embed: `https://archive.org/embed/${ia[1]}` };
  if (/^https:\/\/[^\s]+\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(u)) return { url: u, path: "external" };
  return null;
 }
